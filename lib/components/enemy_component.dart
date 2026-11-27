@@ -1,9 +1,10 @@
 import 'package:flame/collisions.dart';
 import 'package:flame/components.dart';
+import 'package:flame/game.dart';
 import 'package:net_break/components_config/enemy_component_config.dart';
 
 class EnemyComponent extends SpriteComponent
-    with CollisionCallbacks, HasGameRef {
+    with CollisionCallbacks, HasGameReference<FlameGame> {
   EnemyComponent({
     required this.config,
     this.onCollisionDetected,
@@ -28,11 +29,11 @@ class EnemyComponent extends SpriteComponent
   Future<void> onLoad() async {
     await super.onLoad();
 
-    sprite = await gameRef.loadSprite(config.spritePath);
+    sprite = await game.loadSprite(config.spritePath);
     add(RectangleHitbox());
 
     position = Vector2(
-      gameRef.size.x + size.x + config.spawnPadding,
+      game.size.x + size.x + config.spawnPadding,
       _groundY - size.y / 2,
     );
   }

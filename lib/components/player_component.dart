@@ -1,9 +1,10 @@
 import 'package:flame/collisions.dart';
 import 'package:flame/components.dart';
+import 'package:flame/game.dart';
 import 'package:net_break/components_config/player_config.dart';
 
 class PlayerComponent extends SpriteAnimationComponent
-    with CollisionCallbacks, HasGameRef {
+    with CollisionCallbacks, HasGameReference<FlameGame> {
   PlayerComponent({
     required this.config,
     this.onCollisionDetected,
@@ -34,7 +35,7 @@ class PlayerComponent extends SpriteAnimationComponent
       ),
     );
 
-    final spriteSheet = await gameRef.images.load(config.spritePath);
+    final spriteSheet = await game.images.load(config.spritePath);
 
     animation = SpriteAnimation.fromFrameData(
       spriteSheet,

@@ -11,7 +11,7 @@ import 'package:net_break/components_config/enemy_component_config.dart';
 import 'package:net_break/components_config/ground_component_config.dart';
 import 'package:net_break/components_config/player_config.dart';
 
-class MyWorld extends World with HasGameRef {
+class MyWorld extends World with HasGameReference<FlameGame> {
   MyWorld({required this.onGameOver});
 
   /// The host game owns the game-over behavior and UI.
@@ -26,7 +26,7 @@ class MyWorld extends World with HasGameRef {
   Future<void> onLoad() async {
     await super.onLoad();
 
-    gameRef.camera.viewfinder.anchor = Anchor.topLeft;
+    game.camera.viewfinder.anchor = Anchor.topLeft;
 
     await add(
       BackgroundComponent(

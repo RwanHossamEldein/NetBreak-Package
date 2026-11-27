@@ -1,4 +1,5 @@
 import 'package:flame/components.dart';
+import 'package:flame/game.dart';
 import 'package:flame/parallax.dart';
 import 'package:net_break/components_config/ground_component_config.dart';
 
@@ -14,14 +15,14 @@ class GroundComponent extends ParallaxComponent with HasGameRef {
   Future<void> onLoad() async {
     await super.onLoad();
 
-    parallax = await gameRef.loadParallax(
+    parallax = await game.loadParallax(
       [ParallaxImageData(config.imagePath)],
       baseVelocity: Vector2(config.speedX, 0),
       repeat: config.repeat,
       fill: LayerFill.height,
     );
 
-    _layout(gameRef.size);
+    _layout(game.size);
   }
 
   @override
