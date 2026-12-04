@@ -3,7 +3,7 @@ import 'package:flame/game.dart';
 import 'package:flame/parallax.dart';
 import 'package:net_break/components_config/ground_component_config.dart';
 
-class GroundComponent extends ParallaxComponent with HasGameRef {
+class GroundComponent extends ParallaxComponent {
   GroundComponent({required this.config});
 
   final GroundConfig config;

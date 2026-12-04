@@ -4,7 +4,6 @@ class EnemyConfig {
     this.width = 90,
     this.height = 90,
     this.speed = 200,
-
     this.spawnPadding = 0,
   });
 
@@ -12,6 +11,5 @@ class EnemyConfig {
   final double width;
   final double height;
   final double speed;
-
   final double spawnPadding;
 }

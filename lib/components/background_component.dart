@@ -1,22 +1,22 @@
 import 'package:flame/components.dart';
 import 'package:flame/game.dart';
 import 'package:flame/parallax.dart';
-import 'package:flutter/material.dart';
 import 'package:net_break/components_config/background_config.dart';
 
-class BackgroundComponent extends ParallaxComponent with HasGameRef {
-  final BackgroundConfig backgroundConfig;
+class BackgroundComponent extends ParallaxComponent {
+  BackgroundComponent({required this.config});
 
-  BackgroundComponent({required this.backgroundConfig});
+  final BackgroundConfig config;
 
   @override
   Future<void> onLoad() async {
     await super.onLoad();
+
     parallax = await game.loadParallax(
-      [ParallaxImageData(backgroundConfig.imagePath)],
-      baseVelocity: Vector2(backgroundConfig.speedX, backgroundConfig.speedY),
-      repeat: backgroundConfig.repeat,
-      fill: backgroundConfig.fill,
+      [ParallaxImageData(config.imagePath)],
+      baseVelocity: Vector2(config.speedX, config.speedY),
+      repeat: config.repeat,
+      fill: config.fill,
     );
     size = game.size;
   }

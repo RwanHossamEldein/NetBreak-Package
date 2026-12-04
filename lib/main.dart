@@ -1,37 +1,27 @@
-import 'package:flame/game.dart';
-
 import 'package:flutter/material.dart';
-import 'package:net_break/bat_run_game.dart';
+import 'package:net_break/components_config/background_config.dart';
+import 'package:net_break/components_config/enemy_config.dart';
+import 'package:net_break/components_config/enemy_spawner_config.dart';
+import 'package:net_break/components_config/game_config.dart';
+import 'package:net_break/components_config/ground_component_config.dart';
+import 'package:net_break/components_config/player_config.dart';
+import 'package:net_break/net_break_game_widget.dart';
 
 void main() {
   runApp(
-    GameWidget(
-      game: BatRunGame(),
-
-      overlayBuilderMap: {
-        'GameOver': (context, BatRunGame game) {
-          return Center(
-            child: Container(
-              color: Colors.black54,
-              padding: const EdgeInsets.all(20),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const Text(
-                    'Game Over',
-                    style: TextStyle(color: Colors.white, fontSize: 32),
-                  ),
-                  const SizedBox(height: 20),
-                  ElevatedButton(
-                    onPressed: () => game.restart(),
-                    child: const Text('Restart Game'),
-                  ),
-                ],
-              ),
-            ),
-          );
-        },
-      },
+    NetBreakGameWidget(
+      config: const GameConfig(
+        background: BackgroundConfig(imagePath: 'gotham.png'),
+        ground: GroundConfig(imagePath: 'ground.png'),
+        player: PlayerConfig(spritePath: 'batman_run.png'),
+        enemySpawner: EnemySpawnerConfig(
+          enemies: [
+            EnemyConfig(spritePath: 'barrel.png'),
+            EnemyConfig(spritePath: 'joker.png'),
+            EnemyConfig(spritePath: 'joker_gas.png'),
+          ],
+        ),
+      ),
     ),
   );
 }
