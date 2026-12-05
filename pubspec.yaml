@@ -1,7 +1,11 @@
+
 name: net_break
 description: A configurable Flame game for offline gameplay and connection-aware app states.
 publish_to: none
 version: 1.0.0+1
+
+homepage: https://github.com/RwanHossamEldein/net_break
+repository: https://github.com/RwanHossamEldein/net_break
 
 environment:
   sdk: ^3.11.5
