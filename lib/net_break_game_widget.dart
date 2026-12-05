@@ -4,10 +4,8 @@ import 'package:net_break/components_config/game_config.dart';
 import 'package:net_break/net_break_game.dart';
 
 /// Builds the overlay shown when the player loses the game.
-typedef GameOverWidgetBuilder = Widget Function(
-  BuildContext context,
-  NetBreakGame game,
-);
+typedef GameOverWidgetBuilder =
+    Widget Function(BuildContext context, NetBreakGame game);
 
 /// Hosts [NetBreakGame] and provides a customizable game-over overlay.
 class NetBreakGameWidget extends StatefulWidget {
@@ -17,6 +15,12 @@ class NetBreakGameWidget extends StatefulWidget {
     this.gameOverBuilder,
   });
 
+  /// Initial settings for each game session.
+  ///
+  /// Passing a different config instance starts a new game. Reusing the same
+  /// instance preserves the current session. Keep this value stable across
+  /// rebuilds and create a new config when intentionally changing settings.
+  /// Do not mutate nested collections such as the enemy list in place.
   final GameConfig config;
 
   /// Replaces the default game-over overlay when provided.
@@ -27,7 +31,7 @@ class NetBreakGameWidget extends StatefulWidget {
 }
 
 class _NetBreakGameWidgetState extends State<NetBreakGameWidget> {
-  late final NetBreakGame _game;
+  late NetBreakGame _game;
 
   @override
   void initState() {
@@ -36,11 +40,29 @@ class _NetBreakGameWidgetState extends State<NetBreakGameWidget> {
   }
 
   @override
+  void didUpdateWidget(covariant NetBreakGameWidget oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (!identical(oldWidget.config, widget.config)) {
+      _game = NetBreakGame(config: widget.config);
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
     return GameWidget<NetBreakGame>(
+      // Remount on replacement so Flame disposes the previous game session.
+      key: ObjectKey(_game),
       game: _game,
       overlayBuilderMap: {
-        'GameOver': widget.gameOverBuilder ?? defaultGameOverBuilder,
+        'GameOver': (context, game) {
+          return Material(
+            type: MaterialType.transparency,
+            child: (widget.gameOverBuilder ?? defaultGameOverBuilder)(
+              context,
+              game,
+            ),
+          );
+        },
       },
     );
   }

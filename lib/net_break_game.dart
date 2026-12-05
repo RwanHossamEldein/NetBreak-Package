@@ -1,12 +1,11 @@
 import 'package:flame/components.dart';
 import 'package:flame/events.dart';
 import 'package:flame/game.dart';
-import 'package:flame/input.dart';
 import 'package:net_break/components_config/game_config.dart';
 import 'package:net_break/game_world.dart';
 
 /// The game engine for a configurable endless runner.
-class NetBreakGame extends FlameGame with TapDetector, HasCollisionDetection {
+class NetBreakGame extends FlameGame with TapCallbacks, HasCollisionDetection {
   NetBreakGame({required this.config});
 
   final GameConfig config;
@@ -23,10 +22,10 @@ class NetBreakGame extends FlameGame with TapDetector, HasCollisionDetection {
   }
 
   @override
-  void onTapDown(TapDownInfo info) {
-    super.onTapDown(info);
+  void onTapDown(TapDownEvent event) {
+    super.onTapDown(event);
 
-    if (!isGameOver) {
+    if (isLoaded && !isGameOver && _world.isLoaded && _world.isMounted) {
       _world.jump();
     }
   }
