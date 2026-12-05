@@ -18,6 +18,9 @@ class PlayerComponent extends SpriteAnimationComponent
 
   double get _groundY => groundYProvider();
 
+  double get _floorY =>
+      _groundY - size.y / 2 + config.groundOffsetY;
+
   /// Lets the host game decide how to handle a collision.
   final void Function(PositionComponent other)? onCollisionDetected;
 
@@ -57,7 +60,7 @@ class PlayerComponent extends SpriteAnimationComponent
 
   void reset() {
     _velocityY = 0;
-    position = Vector2(config.startX, _groundY - size.y / 2);
+    position = Vector2(config.startX, _floorY);
     _isOnGround = true;
   }
 
@@ -68,9 +71,8 @@ class PlayerComponent extends SpriteAnimationComponent
     _velocityY += config.gravity * dt;
     position.y += _velocityY * dt;
 
-    final floorY = _groundY - size.y / 2;
-    if (position.y >= floorY) {
-      position.y = floorY;
+    if (position.y >= _floorY) {
+      position.y = _floorY;
       _velocityY = 0;
       _isOnGround = true;
     }

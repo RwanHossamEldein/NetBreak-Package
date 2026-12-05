@@ -10,6 +10,7 @@ class PlayerConfig {
     this.gravity = 800,
     this.jumpVelocity = -500,
     this.startX = 150,
+    this.groundOffsetY = 25,
 
     this.hitboxWidth = 60,
     this.hitboxHeight = 150,
@@ -25,6 +26,9 @@ class PlayerConfig {
   final double gravity;
   final double jumpVelocity;
   final double startX;
+
+  /// Moves the player's visual sprite down to compensate for transparent pixels.
+  final double groundOffsetY;
 
   final double hitboxWidth, hitboxHeight, hitboxX, hitboxY;
 }

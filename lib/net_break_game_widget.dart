@@ -4,10 +4,8 @@ import 'package:net_break/components_config/game_config.dart';
 import 'package:net_break/net_break_game.dart';
 
 /// Builds the overlay shown when the player loses the game.
-typedef GameOverWidgetBuilder = Widget Function(
-  BuildContext context,
-  NetBreakGame game,
-);
+typedef GameOverWidgetBuilder =
+    Widget Function(BuildContext context, NetBreakGame game);
 
 /// Hosts [NetBreakGame] and provides a customizable game-over overlay.
 class NetBreakGameWidget extends StatefulWidget {
@@ -40,7 +38,15 @@ class _NetBreakGameWidgetState extends State<NetBreakGameWidget> {
     return GameWidget<NetBreakGame>(
       game: _game,
       overlayBuilderMap: {
-        'GameOver': widget.gameOverBuilder ?? defaultGameOverBuilder,
+        'GameOver': (context, game) {
+          return Material(
+            type: MaterialType.transparency,
+            child: (widget.gameOverBuilder ?? defaultGameOverBuilder)(
+              context,
+              game,
+            ),
+          );
+        },
       },
     );
   }
