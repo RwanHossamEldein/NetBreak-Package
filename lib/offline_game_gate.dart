@@ -27,17 +27,18 @@ class OfflineGameGate extends StatefulWidget {
 
 class _OfflineGameGateState extends State<OfflineGameGate> {
   late final CheckNetConnection _connectionChecker;
-
+  late final Stream<bool> _connectionStream;
   @override
   void initState() {
     super.initState();
     _connectionChecker = widget.connectionChecker ?? CheckNetConnection();
+    _connectionStream = _connectionChecker.onConnectionChanged;
   }
 
   @override
   Widget build(BuildContext context) {
     return StreamBuilder<bool>(
-      stream: _connectionChecker.onConnectionChanged,
+      stream: _connectionStream,
       builder: (context, snapshot) {
         if (!snapshot.hasData) {
           return const Center(child: CircularProgressIndicator());
@@ -46,11 +47,9 @@ class _OfflineGameGateState extends State<OfflineGameGate> {
         final isConnected = snapshot.data!;
 
         if (!isConnected) {
-          return Scaffold(
-            body: NetBreakGameWidget(
-              config: widget.config,
-              gameOverBuilder: widget.gameOverBuilder,
-            ),
+          return NetBreakGameWidget(
+            config: widget.config,
+            gameOverBuilder: widget.gameOverBuilder,
           );
         }
 
