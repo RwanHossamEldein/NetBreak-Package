@@ -15,6 +15,16 @@ configuration.
 - Lets the host app decide how connectivity-check errors are presented.
 - Exposes a small public API from `package:net_break/net_break.dart`.
 
+## Demo
+
+See NetBreak in action:
+
+
+
+https://github.com/user-attachments/assets/2f24148a-92d0-49a4-8f8a-add37d24a6a6
+
+
+
 ## Installation
 
 This repository is currently configured as a local package (`publish_to: none`).
