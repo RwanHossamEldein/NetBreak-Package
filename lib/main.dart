@@ -1,12 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:net_break/src/config/background_config.dart';
-import 'package:net_break/src/config/enemy_config.dart';
-import 'package:net_break/src/config/enemy_spawner_config.dart';
-import 'package:net_break/src/config/game_config.dart';
-import 'package:net_break/src/config/ground_component_config.dart';
-import 'package:net_break/src/config/player_config.dart';
-
-import 'package:net_break/src/offline_game_gate.dart';
+import 'package:net_break/net_break.dart';
 
 void main() {
   runApp(
