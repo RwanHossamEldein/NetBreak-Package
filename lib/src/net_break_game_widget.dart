@@ -1,7 +1,7 @@
 import 'package:flame/game.dart';
 import 'package:flutter/material.dart';
-import 'package:net_break/components_config/game_config.dart';
-import 'package:net_break/net_break_game.dart';
+import 'package:net_break/src/config/game_config.dart';
+import 'package:net_break/src/net_break_game.dart';
 
 /// Builds the overlay shown when the player loses the game.
 typedef GameOverWidgetBuilder =

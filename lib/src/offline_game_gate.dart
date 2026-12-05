@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:net_break/components_config/game_config.dart';
-import 'package:net_break/net_break_game_widget.dart';
-import 'package:net_break/network/check_net_connection.dart';
+import 'package:net_break/src/config/game_config.dart';
+import 'package:net_break/src/net_break_game_widget.dart';
+import 'package:net_break/src/network/check_net_connection.dart';
 
 class OfflineGameGate extends StatefulWidget {
   const OfflineGameGate({

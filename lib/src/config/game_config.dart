@@ -1,7 +1,7 @@
-import 'package:net_break/components_config/background_config.dart';
-import 'package:net_break/components_config/enemy_spawner_config.dart';
-import 'package:net_break/components_config/ground_component_config.dart';
-import 'package:net_break/components_config/player_config.dart';
+import 'package:net_break/src/config/background_config.dart';
+import 'package:net_break/src/config/enemy_spawner_config.dart';
+import 'package:net_break/src/config/ground_component_config.dart';
+import 'package:net_break/src/config/player_config.dart';
 
 /// Defines the components and assets used to build one game instance.
 class GameConfig {

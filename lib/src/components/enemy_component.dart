@@ -1,7 +1,7 @@
 import 'package:flame/collisions.dart';
 import 'package:flame/components.dart';
 import 'package:flame/game.dart';
-import 'package:net_break/components_config/enemy_config.dart';
+import 'package:net_break/src/config/enemy_config.dart';
 
 class EnemyComponent extends SpriteComponent
     with CollisionCallbacks, HasGameReference<FlameGame> {

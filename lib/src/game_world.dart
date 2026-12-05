@@ -2,11 +2,11 @@ import 'dart:math';
 
 import 'package:flame/components.dart';
 import 'package:flame/game.dart';
-import 'package:net_break/components/background_component.dart';
-import 'package:net_break/components/enemy_component.dart';
-import 'package:net_break/components/ground_component.dart';
-import 'package:net_break/components/player_component.dart';
-import 'package:net_break/components_config/game_config.dart';
+import 'package:net_break/src/components/background_component.dart';
+import 'package:net_break/src/components/enemy_component.dart';
+import 'package:net_break/src/components/ground_component.dart';
+import 'package:net_break/src/components/player_component.dart';
+import 'package:net_break/src/config/game_config.dart';
 
 class GameWorld extends World with HasGameReference<FlameGame> {
   GameWorld({required this.config, required this.onGameOver});
@@ -73,7 +73,8 @@ class GameWorld extends World with HasGameReference<FlameGame> {
       ),
     );
 
-    _spawnTimer.limit = spawner.minDelay +
+    _spawnTimer.limit =
+        spawner.minDelay +
         _random.nextDouble() * (spawner.maxDelay - spawner.minDelay);
   }
 

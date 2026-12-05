@@ -1,7 +1,7 @@
 import 'package:flame/collisions.dart';
 import 'package:flame/components.dart';
 import 'package:flame/game.dart';
-import 'package:net_break/components_config/player_config.dart';
+import 'package:net_break/src/config/player_config.dart';
 
 class PlayerComponent extends SpriteAnimationComponent
     with CollisionCallbacks, HasGameReference<FlameGame> {

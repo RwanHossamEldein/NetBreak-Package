@@ -1,6 +1,6 @@
 import 'package:flame/components.dart';
 import 'package:flame/parallax.dart';
-import 'package:net_break/components_config/background_config.dart';
+import 'package:net_break/src/config/background_config.dart';
 
 class BackgroundComponent extends ParallaxComponent {
   BackgroundComponent({required this.config});

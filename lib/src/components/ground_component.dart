@@ -1,6 +1,6 @@
 import 'package:flame/components.dart';
 import 'package:flame/parallax.dart';
-import 'package:net_break/components_config/ground_component_config.dart';
+import 'package:net_break/src/config/ground_component_config.dart';
 
 class GroundComponent extends ParallaxComponent {
   GroundComponent({required this.config});

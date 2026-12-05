@@ -1,8 +1,8 @@
 import 'package:flame/components.dart';
 import 'package:flame/events.dart';
 import 'package:flame/game.dart';
-import 'package:net_break/components_config/game_config.dart';
-import 'package:net_break/game_world.dart';
+import 'package:net_break/src/config/game_config.dart';
+import 'package:net_break/src/game_world.dart';
 
 /// The game engine for a configurable endless runner.
 class NetBreakGame extends FlameGame with TapCallbacks, HasCollisionDetection {
