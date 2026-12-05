@@ -23,13 +23,7 @@ class GameWorld extends World with HasGameReference<FlameGame> {
   Future<void> onLoad() async {
     await super.onLoad();
 
-    if (config.enemySpawner.enemies.isEmpty) {
-      throw ArgumentError.value(
-        config.enemySpawner.enemies,
-        'config.enemySpawner.enemies',
-        'At least one enemy configuration is required.',
-      );
-    }
+    config.validate();
 
     game.camera.viewfinder.anchor = Anchor.topLeft;
 

@@ -1,4 +1,5 @@
 import 'package:net_break/src/config/enemy_config.dart';
+import 'package:net_break/src/config/config_validation.dart';
 
 /// Defines which enemies can appear and how often they are spawned.
 class EnemySpawnerConfig {
@@ -15,4 +16,27 @@ class EnemySpawnerConfig {
   final double initialDelay;
   final double minDelay;
   final double maxDelay;
+
+  void validate() {
+    if (enemies.isEmpty) {
+      throw ArgumentError.value(
+        enemies,
+        'enemySpawner.enemies',
+        'At least one enemy configuration is required.',
+      );
+    }
+    requirePositive('enemySpawner.initialDelay', initialDelay);
+    requirePositive('enemySpawner.minDelay', minDelay);
+    requirePositive('enemySpawner.maxDelay', maxDelay);
+    if (maxDelay < minDelay) {
+      throw ArgumentError.value(
+        maxDelay,
+        'enemySpawner.maxDelay',
+        'Must not be smaller than minDelay.',
+      );
+    }
+    for (var index = 0; index < enemies.length; index++) {
+      enemies[index].validate(prefix: 'enemySpawner.enemies[$index]');
+    }
+  }
 }

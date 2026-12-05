@@ -1,3 +1,5 @@
+import 'package:net_break/src/config/config_validation.dart';
+
 class PlayerConfig {
   const PlayerConfig({
     required this.spritePath,
@@ -8,7 +10,7 @@ class PlayerConfig {
     this.frameWidth = 210,
     this.frameHeight = 210,
     this.gravity = 800,
-    this.jumpVelocity = -550,
+    this.jumpVelocity = -500,
     this.startX = 150,
     this.groundOffsetY = 0,
 
@@ -31,4 +33,28 @@ class PlayerConfig {
   final double groundOffsetY;
 
   final double hitboxWidth, hitboxHeight, hitboxX, hitboxY;
+
+  void validate() {
+    requireNonEmpty('player.spritePath', spritePath);
+    requirePositive('player.width', width);
+    requirePositive('player.height', height);
+    if (frameCount <= 0) {
+      throw ArgumentError.value(
+        frameCount,
+        'player.frameCount',
+        'Must be greater than zero.',
+      );
+    }
+    requirePositive('player.frameDuration', frameDuration);
+    requirePositive('player.frameWidth', frameWidth);
+    requirePositive('player.frameHeight', frameHeight);
+    requireNonNegative('player.gravity', gravity);
+    requireFinite('player.jumpVelocity', jumpVelocity);
+    requireFinite('player.startX', startX);
+    requireFinite('player.groundOffsetY', groundOffsetY);
+    requirePositive('player.hitboxWidth', hitboxWidth);
+    requirePositive('player.hitboxHeight', hitboxHeight);
+    requireFinite('player.hitboxX', hitboxX);
+    requireFinite('player.hitboxY', hitboxY);
+  }
 }

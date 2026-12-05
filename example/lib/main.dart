@@ -13,61 +13,50 @@ class NetBreakExampleApp extends StatefulWidget {
 }
 
 class _NetBreakExampleAppState extends State<NetBreakExampleApp> {
-  bool _useCustomGameOver = false;
+  final bool _useCustomGameOver = false;
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      debugShowCheckedModeBanner: false,
       title: 'NetBreak example',
       theme: ThemeData(colorScheme: .fromSeed(seedColor: Colors.deepPurple)),
       home: Scaffold(
-        appBar: AppBar(title: const Text('NetBreak example')),
-        body: Column(
-          children: [
-            Padding(
-              padding: const EdgeInsets.all(12),
-              child: SegmentedButton<bool>(
-                segments: const [
-                  ButtonSegment(value: false, label: Text('Default Game Over')),
-                  ButtonSegment(value: true, label: Text('Custom Game Over')),
-                ],
-                selected: {_useCustomGameOver},
-                onSelectionChanged: (selection) {
-                  setState(() {
-                    _useCustomGameOver = selection.first;
-                  });
-                },
-              ),
+        body: NetBreak(
+          config: const GameConfig(
+            background: BackgroundConfig(
+              imagePath: 'blockbound_background.png',
             ),
-            Expanded(
-              child: NetBreak(
-                config: const GameConfig(
-                  background: BackgroundConfig(imagePath: 'gotham.png'),
-                  ground: GroundConfig(imagePath: 'ground.png'),
-                  player: PlayerConfig(
-                    spritePath: 'batman_run.png',
-                    groundOffsetY: 25,
-                  ),
-                  enemySpawner: EnemySpawnerConfig(
-                    enemies: [
-                      EnemyConfig(spritePath: 'barrel.png'),
-                      EnemyConfig(spritePath: 'joker.png'),
-                      EnemyConfig(spritePath: 'joker_gas.png'),
-                    ],
-                  ),
-                ),
-                onlineBuilder: (context) => const Center(
-                  child: Text(
-                    'Internet connected.\nTurn off the connection to play.',
-                    textAlign: TextAlign.center,
-                  ),
-                ),
-                gameOverBuilder: _useCustomGameOver
-                    ? _customGameOverBuilder
-                    : null,
-              ),
+            ground: GroundConfig(imagePath: 'blockbound_ground.png'),
+            player: PlayerConfig(
+              spritePath: 'blockbound_player_run.png',
+              jumpVelocity: -700,
+
+              groundOffsetY: 40,
             ),
-          ],
+            enemySpawner: EnemySpawnerConfig(
+              enemies: [
+                EnemyConfig(spritePath: 'blockbound_firefly.png'),
+                EnemyConfig(spritePath: 'blockbound_golem.png'),
+                EnemyConfig(spritePath: 'blockbound_slime.png'),
+              ],
+            ),
+          ),
+          onlineBuilder: (context) => const Center(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(Icons.wifi, size: 100, color: Colors.green),
+                SizedBox(height: 16),
+                Text(
+                  'Internet connected.\nTurn off the connection to play.',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(fontSize: 32, color: Colors.green),
+                ),
+              ],
+            ),
+          ),
+          gameOverBuilder: _useCustomGameOver ? _customGameOverBuilder : null,
         ),
       ),
     );

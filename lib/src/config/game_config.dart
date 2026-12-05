@@ -18,4 +18,11 @@ class GameConfig {
 
   /// Defines the enemy variants and their spawn timing.
   final EnemySpawnerConfig enemySpawner;
+
+  void validate() {
+    background.validate();
+    ground.validate();
+    player.validate();
+    enemySpawner.validate();
+  }
 }

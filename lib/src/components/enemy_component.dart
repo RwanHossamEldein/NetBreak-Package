@@ -34,7 +34,7 @@ class EnemyComponent extends SpriteComponent
 
     position = Vector2(
       game.size.x + size.x + config.spawnPadding,
-      _groundY - size.y / 2,
+      _groundY - size.y / 2 - config.heightAboveGround,
     );
   }
 
@@ -42,7 +42,7 @@ class EnemyComponent extends SpriteComponent
   void update(double dt) {
     super.update(dt);
 
-    position.y = _groundY - size.y / 2;
+    position.y = _groundY - size.y / 2 - config.heightAboveGround;
     position.x -= config.speed * dt;
 
     if (position.x < -size.x) {

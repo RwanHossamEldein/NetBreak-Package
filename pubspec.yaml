@@ -1,5 +1,5 @@
 name: net_break
-description: A configurable Flame endless-runner game.
+description: A configurable Flame game for offline gameplay and connection-aware app states.
 publish_to: none
 version: 1.0.0+1
 
