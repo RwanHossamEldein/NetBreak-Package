@@ -5,7 +5,7 @@ void main() {
   runApp(
     MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: OfflineGameGate(
+      home: NetBreak(
         config: const GameConfig(
           background: BackgroundConfig(imagePath: 'gotham.png'),
           ground: GroundConfig(imagePath: 'ground.png'),

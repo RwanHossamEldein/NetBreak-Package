@@ -3,8 +3,8 @@ import 'package:net_break/src/config/game_config.dart';
 import 'package:net_break/src/net_break_game_widget.dart';
 import 'package:net_break/src/network/check_net_connection.dart';
 
-class OfflineGameGate extends StatefulWidget {
-  const OfflineGameGate({
+class NetBreak extends StatefulWidget {
+  const NetBreak({
     super.key,
     required this.config,
     this.connectionChecker,
@@ -22,10 +22,10 @@ class OfflineGameGate extends StatefulWidget {
   final GameOverWidgetBuilder? gameOverBuilder;
 
   @override
-  State<OfflineGameGate> createState() => _OfflineGameGateState();
+  State<NetBreak> createState() => _NetBreakState();
 }
 
-class _OfflineGameGateState extends State<OfflineGameGate> {
+class _NetBreakState extends State<NetBreak> {
   late final CheckNetConnection _connectionChecker;
   late final Stream<bool> _connectionStream;
   @override

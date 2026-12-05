@@ -11,4 +11,4 @@ export 'src/net_break_game.dart' show NetBreakGame;
 export 'src/net_break_game_widget.dart'
     show GameOverWidgetBuilder, NetBreakGameWidget;
 export 'src/network/check_net_connection.dart' show CheckNetConnection;
-export 'src/offline_game_gate.dart' show OfflineGameGate;
+export 'src/net_break.dart' show NetBreak;
