@@ -2,7 +2,7 @@
 
 All notable changes to this project are documented here.
 
-## 1.0.0+1 - 2026-12-05
+## 1.0.0 - 2026-12-05
 
 - Added the configurable `GameConfig` model for background, ground, player,
   and enemy settings.

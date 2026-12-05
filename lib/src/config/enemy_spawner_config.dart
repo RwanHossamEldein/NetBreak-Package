@@ -1,5 +1,5 @@
-import 'package:net_break/src/config/enemy_config.dart';
 import 'package:net_break/src/config/config_validation.dart';
+import 'package:net_break/src/config/enemy_config.dart';
 
 /// Defines which enemies can appear and how often they are spawned.
 class EnemySpawnerConfig {
