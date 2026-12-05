@@ -16,7 +16,7 @@ void main() {
         config: const GameConfig(
           background: BackgroundConfig(imagePath: 'gotham.png'),
           ground: GroundConfig(imagePath: 'ground.png'),
-          player: PlayerConfig(spritePath: 'batman_run.png'),
+          player: PlayerConfig(spritePath: 'batman_run.png', groundOffsetY: 25),
           enemySpawner: EnemySpawnerConfig(
             enemies: [
               EnemyConfig(spritePath: 'barrel.png'),

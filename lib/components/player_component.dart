@@ -18,8 +18,7 @@ class PlayerComponent extends SpriteAnimationComponent
 
   double get _groundY => groundYProvider();
 
-  double get _floorY =>
-      _groundY - size.y / 2 + config.groundOffsetY;
+  double get _floorY => _groundY - size.y / 2 + config.groundOffsetY;
 
   /// Lets the host game decide how to handle a collision.
   final void Function(PositionComponent other)? onCollisionDetected;
